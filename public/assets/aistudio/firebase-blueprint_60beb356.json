@@ -1,0 +1,245 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Maps an authenticated Google user to their selected Desa Sukawangi employee profile.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase Auth UID."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Google account email address."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name from Google Sign-In."
+        },
+        "employeeId": {
+          "type": "string",
+          "description": "Linked employee ID from the Desa Sukawangi roster."
+        },
+        "employeeName": {
+          "type": "string",
+          "description": "Full official name of the linked employee."
+        },
+        "jabatan": {
+          "type": "string",
+          "description": "Official role or position."
+        },
+        "kategori": {
+          "type": "string",
+          "enum": ["PERANGKAT_DESA", "DUSUN_RW_RT"],
+          "description": "Category of the employee."
+        },
+        "unitKerja": {
+          "type": "string",
+          "description": "Work unit or dusun/RW assignment."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "displayName", "employeeId", "employeeName", "jabatan", "kategori", "unitKerja", "createdAt", "updatedAt"]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Trusted list of Desa Sukawangi administrators permitted to monitor all attendance.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Admin Firebase Auth UID."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Admin email address."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "email", "createdAt"]
+    },
+    "OfficeConfig": {
+      "title": "OfficeConfig",
+      "description": "Geofence coordinates, radius, and attendance schedule for Kantor Desa Sukawangi.",
+      "type": "object",
+      "properties": {
+        "officeName": {
+          "type": "string",
+          "description": "Official office name."
+        },
+        "address": {
+          "type": "string",
+          "description": "Office address description."
+        },
+        "latitude": {
+          "type": "number",
+          "description": "Office GPS latitude."
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Office GPS longitude."
+        },
+        "radiusMeters": {
+          "type": "number",
+          "description": "Allowed GPS geofence radius in meters."
+        },
+        "workStartHour": {
+          "type": "integer",
+          "description": "Scheduled start hour (0-23)."
+        },
+        "workStartMinute": {
+          "type": "integer",
+          "description": "Scheduled start minute (0-59)."
+        },
+        "lateToleranceMinutes": {
+          "type": "integer",
+          "description": "Grace period in minutes before marking late."
+        },
+        "updatedByUid": {
+          "type": "string",
+          "description": "UID of the admin who last updated the configuration."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["officeName", "address", "latitude", "longitude", "radiusMeters", "workStartHour", "workStartMinute", "lateToleranceMinutes", "updatedByUid", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily GPS-tagged attendance record for a Desa Sukawangi employee.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "employeeId": {
+          "type": "string",
+          "description": "Employee identifier from the Sukawangi roster."
+        },
+        "employeeName": {
+          "type": "string",
+          "description": "Full official name."
+        },
+        "jabatan": {
+          "type": "string",
+          "description": "Official role or position."
+        },
+        "kategori": {
+          "type": "string",
+          "enum": ["PERANGKAT_DESA", "DUSUN_RW_RT"],
+          "description": "Employee category."
+        },
+        "unitKerja": {
+          "type": "string",
+          "description": "Unit or dusun assignment."
+        },
+        "date": {
+          "type": "string",
+          "description": "Attendance date in YYYY-MM-DD format."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["HADIR", "TERLAMBAT", "IZIN", "SAKIT", "DINAS_LUAR"],
+          "description": "Attendance status."
+        },
+        "checkInTime": {
+          "type": "string",
+          "description": "Local time string HH:mm:ss of check-in."
+        },
+        "checkOutTime": {
+          "type": "string",
+          "description": "Optional local time string HH:mm:ss of check-out."
+        },
+        "checkInLat": {
+          "type": "number",
+          "description": "GPS latitude at check-in."
+        },
+        "checkInLng": {
+          "type": "number",
+          "description": "GPS longitude at check-in."
+        },
+        "checkOutLat": {
+          "type": "number",
+          "description": "Optional GPS latitude at check-out."
+        },
+        "checkOutLng": {
+          "type": "number",
+          "description": "Optional GPS longitude at check-out."
+        },
+        "distanceMeters": {
+          "type": "number",
+          "description": "Computed distance from Kantor Desa at check-in in meters."
+        },
+        "checkOutDistanceMeters": {
+          "type": "number",
+          "description": "Optional distance from Kantor Desa at check-out in meters."
+        },
+        "inRadius": {
+          "type": "boolean",
+          "description": "Whether check-in occurred within the allowed office GPS radius."
+        },
+        "accuracyMeters": {
+          "type": "number",
+          "description": "Optional GPS accuracy reported by device in meters."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional note or leave reason."
+        },
+        "adminVerified": {
+          "type": "boolean",
+          "description": "Whether an admin verified this attendance record."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "employeeId", "employeeName", "jabatan", "kategori", "unitKerja", "date", "status", "checkInTime", "checkInLat", "checkInLng", "distanceMeters", "inRadius", "adminVerified", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles linking Google accounts to Desa Sukawangi roster entries."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Trusted administrator UID registry."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/OfficeConfig" },
+      "description": "Village office GPS geofence and work schedule configuration (doc ID: office_config)."
+    },
+    "/attendance/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Real-time daily GPS attendance records for Perangkat Desa, Kadus, RW & RT."
+    }
+  }
+}

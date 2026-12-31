@@ -1,0 +1,6 @@
+{
+  "name": "Absensi Sukawangi",
+  "description": "Aplikasi absensi GPS perangkat desa, kepala dusun, RW & RT Desa Sukawangi dengan panel admin monitoring real-time.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

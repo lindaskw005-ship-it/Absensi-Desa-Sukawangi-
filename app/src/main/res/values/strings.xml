@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">Absensi Sukawangi</string>
+    <string name="subtitle_desa">Pemerintah Desa Sukawangi • Kec. Sukawangi, Kab. Bekasi</string>
+    <string name="nav_absensi">Absensi</string>
+    <string name="nav_riwayat">Riwayat</string>
+    <string name="nav_admin">Admin</string>
+    <string name="nav_profil">Profil</string>
+    <string name="btn_sign_in_google">Masuk dengan Google</string>
+    <string name="btn_check_in">Absen Masuk</string>
+    <string name="btn_check_out">Absen Pulang</string>
+    <string name="btn_leave_request">Ajukan Izin / Sakit / DL</string>
+    <string name="btn_refresh_gps">Perbarui GPS</string>
+    <string name="btn_save">Simpan</string>
+    <string name="btn_cancel">Batal</string>
+    <string name="btn_sign_out">Keluar Akun</string>
+    <string name="cd_app_banner">Ilustrasi Kantor Desa Sukawangi</string>
+    <string name="cd_refresh_location">Perbarui lokasi GPS saat ini</string>
+    <string name="cd_prev_date">Tanggal sebelumnya</string>
+    <string name="cd_next_date">Tanggal berikutnya</string>
+    <string name="cd_verify_record">Verifikasi absensi</string>
+    <string name="cd_edit_record">Ubah status atau catatan</string>
+    <string name="cd_delete_record">Hapus catatan absensi</string>
+</resources>
